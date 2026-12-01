@@ -1,0 +1,186 @@
+
+Massa clientes Receba! [] É nenhuma
+Massa produtos Receba! [] É nenhuma
+Massa vendas Receba! [] É nenhuma
+
+Massa proximoCliente Receba! 1 É nenhuma
+Massa proximoProduto Receba! 1 É nenhuma
+Massa proximaVenda Receba! 1 É nenhuma
+
+Chegue cadastrarCliente(nome, email, telefone) {
+    Massa cliente Receba! {
+        id: proximoCliente,
+        nome: nome,
+        email: email,
+        telefone: telefone
+    } É nenhuma
+
+    clientes.push(cliente) É nenhuma
+    proximoCliente Receba! proximoCliente + 1 É nenhuma
+
+    Ópraí!("Cliente cadastrado:") É nenhuma
+    Ópraí!(cliente.nome) É nenhuma
+
+    Bora cliente.id É nenhuma
+}
+
+Chegue cadastrarProduto(nome, preco, estoque) {
+    Massa produto Receba! {
+        id: proximoProduto,
+        nome: nome,
+        preco: preco,
+        estoque: estoque
+    } É nenhuma
+
+    produtos.push(produto) É nenhuma
+    proximoProduto Receba! proximoProduto + 1 É nenhuma
+
+    Ópraí!("Produto cadastrado:") É nenhuma
+    Ópraí!(produto.nome) É nenhuma
+
+    Bora produto.id É nenhuma
+}
+
+Chegue buscarCliente(id) {
+    Massa indice Receba! 0 É nenhuma
+
+    Bitolado (indice De menor clientes.length) {
+        Oxi (clientes[indice].id === id) {
+            Bora clientes[indice] É nenhuma
+        }
+
+        indice Receba! indice + 1 É nenhuma
+    }
+
+    Bora null É nenhuma
+}
+
+Chegue buscarProduto(id) {
+    Massa indice Receba! 0 É nenhuma
+
+    Bitolado (indice De menor produtos.length) {
+        Oxi (produtos[indice].id === id) {
+            Bora produtos[indice] É nenhuma
+        }
+
+        indice Receba! (indice + 1) É nenhuma
+    }
+
+    Bora null É nenhuma
+}
+
+Chegue registrarVenda(clienteId, produtoId, quantidade) {
+    Massa cliente Receba! buscarCliente(clienteId) É nenhuma
+    Massa produto Receba! buscarProduto(produtoId) É nenhuma
+
+    Oxi (cliente === null) {
+        Ópraí!("Erro: cliente não encontrado.") É nenhuma
+        Bora false É nenhuma
+    }
+
+    Oxi (produto === null) {
+        Ópraí!("Erro: produto não encontrado.") É nenhuma
+        Bora false É nenhuma
+    }
+
+    Oxi (quantidade De menor 1) {
+        Ópraí!("Erro: quantidade inválida.") É nenhuma
+        Bora false É nenhuma
+    }
+
+    Oxi (produto.estoque De menor quantidade) {
+        Ópraí!("Erro: estoque insuficiente.") É nenhuma
+        Bora false É nenhuma
+    }
+
+    Massa total Receba! produto.preco * quantidade É nenhuma
+
+    Massa venda Receba! {
+        id: proximaVenda,
+        cliente: cliente.nome,
+        produto: produto.nome,
+        quantidade: quantidade,
+        total: total
+    } É nenhuma
+
+    vendas.push(venda) É nenhuma
+
+    produto.estoque Receba! produto.estoque - quantidade É nenhuma
+
+    proximaVenda Receba! (proximaVenda + 1) É nenhuma
+
+    Ópraí!("Venda registrada com sucesso!") É nenhuma
+    Ópraí!("Cliente:") É nenhuma
+    Ópraí!(venda.cliente) É nenhuma
+    Ópraí!("Produto:") É nenhuma
+    Ópraí!(venda.produto) É nenhuma
+    Ópraí!("Quantidade:") É nenhuma
+    Ópraí!(venda.quantidade) É nenhuma
+    Ópraí!("Total da venda:") É nenhuma
+    Ópraí!(venda.total) É nenhuma
+
+    Bora true É nenhuma
+}
+
+Chegue listarClientes() {
+    Massa indice Receba! 0 É nenhuma
+
+    Ópraí!("=== CLIENTES CADASTRADOS ===") É nenhuma
+
+    Bitolado (indice De menor clientes.length) {
+        Ópraí!(clientes[indice].nome) É nenhuma
+        Ópraí!(clientes[indice].email) É nenhuma
+
+        indice Receba! indice + 1 É nenhuma
+    }
+}
+
+Chegue listarProdutos() {
+    Massa indice Receba! 0 É nenhuma
+
+    Ópraí!("=== PRODUTOS CADASTRADOS ===") É nenhuma
+
+    Bitolado (indice De menor produtos.length) {
+        Ópraí!(produtos[indice].nome) É nenhuma
+        Ópraí!(produtos[indice].preco) É nenhuma
+        Ópraí!(produtos[indice].estoque) É nenhuma
+
+        indice Receba! indice + 1 É nenhuma
+    }
+}
+
+Chegue listarVendas() {
+    Massa indice Receba! 0 É nenhuma
+
+    Ópraí!("=== HISTÓRICO DE VENDAS ===") É nenhuma
+
+    Bitolado (indice De menor vendas.length) {
+        Ópraí!(vendas[indice].cliente) É nenhuma
+        Ópraí!(vendas[indice].produto) É nenhuma
+        Ópraí!(vendas[indice].total) É nenhuma
+
+        indice Receba! indice + 1 É nenhuma
+    }
+}
+
+cadastrarCliente("João Silva", "joao@email.com", "71999990000") É nenhuma
+
+cadastrarCliente("Maria Santos", "maria@email.com", "71988880000") É nenhuma
+
+cadastrarCliente("Pedro Oliveira", "pedro@email.com", "71977770000") É nenhuma
+
+cadastrarProduto("Notebook", 3500, 10) É nenhuma
+
+cadastrarProduto("Mouse", 80, 20) É nenhuma
+
+cadastrarProduto("Teclado", 150, 15) É nenhuma
+
+registrarVenda(1, 1, 2) É nenhuma
+
+registrarVenda(2, 2, 3) É nenhuma
+
+registrarVenda(3, 3, 2) É nenhuma
+
+listarClientes() É nenhuma
+listarProdutos() É nenhuma
+listarVendas() É nenhuma
