@@ -26,15 +26,15 @@ do código de destino.
 
 ### 1.3. Equipe
 
-- João Pedro Ranolfi Marques
--   Erick Fonseca Dantas de Assis
--   Hélder Brito
--   Jadson Mendes Barbosa
+-   João Pedro Ranolfi Marques - 12724114403
+-   Erick Fonseca Dantas de Assis - 12723124540
+-   Hélder Arion de Brito Lima - 12724130585
+-   Jadson Mendes Barbosa - 12723118224
 
 ### 1.4. Divisão de tarefas
 
   Integrante                      Responsabilidades
-  ------------------------------- -------------------
+  ------------------------------- -------------------------------------
   João Pedro Ranolfi Marques      Desenvolvimento da gramática, validação das estruturas e construção da AST. (Lider)
   Erick Fonseca Dantas de Assis   Conversão dos nós da AST em JavaScript e integração com o fluxo de transpilação.
   Hélder Arion de Brito Lima      Testes automatizados, exemplos de programas, README, relatório e validação geral.
